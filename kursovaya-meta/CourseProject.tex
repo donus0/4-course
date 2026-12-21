@@ -1,0 +1,69 @@
+\documentclass[a4paper,14pt]{extarticle}
+\usepackage[T2A]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage[russian]{babel}
+
+\usepackage[pdftex]{graphicx}
+\usepackage{color}
+\usepackage[pdftex]{hyperref}
+
+\usepackage{setspace}
+\usepackage{indentfirst}
+\usepackage{textcomp}
+\usepackage{ifthen}
+\usepackage{calc}
+\usepackage[cache=false]{minted}
+
+\hypersetup{%
+	unicode,%
+	linkcolor=blue,
+	colorlinks=true,%
+%	pdfpagemode=FullScreen,%
+%	pdfpagetransition=Dissolve,%
+	pdftitle={Курсовой проект по дисциплине "Алгоритмы глубокого обучения"},%
+}
+
+
+\thispagestyle{empty}
+
+\setlength{\voffset}{-.8in}
+\setlength{\hoffset}{-.75in}
+\addtolength{\textheight}{1.6in}
+\addtolength{\textwidth}{1.5in}
+
+
+\onehalfspacing
+
+%Поменяйте фамилию, имя и отчество в команде FIO
+\newcommand{\FIO}{Иванов Иван Иванович}
+
+%Поменяйте название программного продукта в команде SOFTWARE
+\newcommand{\SOFTWARE}{Вставить название}
+
+%Укажите название группы 
+\newcommand{\GROUP}{ИТПМ-124}
+
+\begin{document}
+\input{titulCP}
+\newpage
+
+\tableofcontents
+\newpage
+
+\section{Введение}
+
+\section{Раздел 1}
+\ldots
+
+\section{Заключение}
+
+\section{Список использованных источников}
+%Здесь должен быть список литературы, статей и прочих материалов, использованных в работе. 
+\begin{enumerate}
+	\item \href{https://ru.intemodino.com/math/algebra/equations/cardano's-formula-for-solving-cubic-equations.html}{\begin{minipage}[t]{0.9\textwidth}
+	https://ru.intmodino.com/math/algebra/equation/cardano's-formula-for-solving -cubic-equations.html
+\end{minipage}
+}
+\end{enumerate}
+
+\end{document}
