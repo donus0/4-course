@@ -1,0 +1,255 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Поступление в РГУ Косыгина</title>
+  <style>
+    :root {
+      color-scheme: light;
+      font: 16px/1.5 system-ui, sans-serif;
+      color: #172332;
+      background: #f1f4f7;
+    }
+
+    * { box-sizing: border-box; }
+    body { margin: 0; }
+    main {
+      display: grid;
+      grid-template-rows: auto minmax(12rem, 1fr) auto;
+      width: min(100% - 2rem, 48rem);
+      height: calc(100dvh - 2rem);
+      min-height: 31rem;
+      margin: 1rem auto;
+      border: 1px solid #d5dee7;
+      border-radius: 14px;
+      background: #fff;
+    }
+
+    header { padding: 1.15rem 1.5rem; border-bottom: 1px solid #e0e6ec; }
+    h1 { margin: 0; font-size: 1.2rem; }
+    #history { padding: 1.2rem 1.5rem; overflow-y: auto; }
+    .empty { color: #4a5b6d; margin: .25rem 0; }
+    .message { width: fit-content; max-width: 90%; margin: 0 0 .85rem; padding: .8rem 1rem; border-radius: 11px; }
+    .user { margin-left: auto; background: #e3efff; }
+    .assistant { background: #f4f6f8; }
+    .message p { margin: 0; }
+    .message .author, .sources-heading { font-size: .84rem; font-weight: 650; color: #435367; }
+    .message .text { margin-top: .3rem; white-space: pre-wrap; overflow-wrap: anywhere; }
+    .message .sources-heading { margin-top: .8rem; }
+    .sources { padding-left: 1.45rem; margin: .3rem 0 0; }
+    .sources li { margin-bottom: .35rem; padding-left: .1rem; }
+    .sources a { color: #144b8c; overflow-wrap: anywhere; }
+    .sources summary, .location { font-size: .85rem; color: #435367; }
+    .sources summary { cursor: pointer; width: fit-content; }
+    .sources details p { margin: .25rem 0 .5rem; white-space: pre-wrap; overflow-wrap: anywhere; }
+    .error { color: #8d2922; }
+
+    form { border-top: 1px solid #e0e6ec; padding: .9rem 1.5rem 1.05rem; }
+    label { display: block; font-size: .875rem; font-weight: 650; margin-bottom: .3rem; }
+    textarea, button { font: inherit; }
+    textarea {
+      display: block;
+      width: 100%;
+      resize: vertical;
+      max-height: 10rem;
+      padding: .55rem .7rem;
+      border: 1px solid #aebccd;
+      border-radius: 8px;
+      color: inherit;
+      background: #fff;
+    }
+    textarea::placeholder { color: #596a7d; }
+    .controls { display: flex; align-items: center; justify-content: flex-end; gap: .55rem; margin-top: .65rem; }
+    #status { margin-right: auto; color: #435367; font-size: .85rem; }
+    button {
+      padding: .4rem .8rem;
+      white-space: nowrap;
+      border: 1px solid #aebccd;
+      border-radius: 7px;
+      background: #fff;
+      color: #172332;
+      cursor: pointer;
+    }
+    button:hover { background: #edf2f7; }
+    #ask { border-color: #174f91; background: #174f91; color: #fff; }
+    #ask:hover { background: #103f78; }
+    button:disabled { cursor: wait; opacity: .58; }
+    :focus-visible { outline: 2px solid #2461ab; outline-offset: 3px; }
+
+    @media (max-width: 560px) {
+      main { width: 100%; margin: 0; height: 100dvh; border: 0; border-radius: 0; }
+      header, #history, form { padding-inline: .85rem; }
+      .message { max-width: 96%; }
+      .controls { flex-wrap: wrap; }
+    }
+  </style>
+</head>
+<body>
+  <main>
+    <header>
+      <h1>Поступление в РГУ Косыгина</h1>
+    </header>
+
+    <section id="history" role="log" aria-label="Переписка">
+      <p class="empty" id="empty">Задайте вопрос о поступлении.</p>
+    </section>
+
+    <form id="question-form">
+      <label for="question">Вопрос</label>
+      <textarea id="question" rows="2" maxlength="1600" required
+        placeholder="Как проводится вступительное испытание по информатике?"></textarea>
+      <div class="controls">
+        <span id="status" role="status"></span>
+        <button type="submit" id="ask" value="ask">Ответить</button>
+        <button type="submit" value="search">Только поиск</button>
+      </div>
+    </form>
+  </main>
+
+  <script>
+    const form = document.querySelector("#question-form");
+    const input = document.querySelector("#question");
+    const historyPanel = document.querySelector("#history");
+    const empty = document.querySelector("#empty");
+    const statusText = document.querySelector("#status");
+    const askButton = document.querySelector("#ask");
+    const buttons = form.querySelectorAll("button");
+    let pending = false;
+
+    function paragraph(className, text) {
+      const element = document.createElement("p");
+      element.className = className;
+      element.textContent = text;
+      return element;
+    }
+
+    function addMessage(role, author, text) {
+      empty.hidden = true;
+      const article = document.createElement("article");
+      article.className = "message " + role;
+      const body = paragraph("text", "");
+      if (role === "assistant") {
+        for (const [index, part] of text.split(/\*\*([^*\n]+)\*\*/g).entries()) {
+          if (index % 2 === 0) body.append(part);
+          else {
+            const strong = document.createElement("strong");
+            strong.textContent = part;
+            body.append(strong);
+          }
+        }
+      } else {
+        body.textContent = text;
+      }
+      article.append(paragraph("author", author), body);
+      historyPanel.append(article);
+      return article;
+    }
+
+    function makeSource(source) {
+      const item = document.createElement("li");
+      item.value = source.rank;
+      let url;
+      try {
+        const parsed = new URL(source.url);
+        if (parsed.protocol === "https:" || parsed.protocol === "http:") url = parsed;
+      } catch {
+        // A missing or malformed URL can still be displayed as a source label.
+      }
+
+      const label = source.title?.trim();
+      let name = label && label.length > 3 ? label : "Документ";
+      if ((!label || label.length <= 3) && url) {
+        const filename = url.pathname.split("/").pop();
+        if (filename) {
+          name = filename;
+          try { name = decodeURIComponent(filename); } catch { /* Keep the original URL segment. */ }
+        }
+      }
+      if (url) {
+        const link = document.createElement("a");
+        link.href = url.href;
+        link.target = "_blank";
+        link.rel = "noopener noreferrer";
+        link.textContent = name;
+        item.append(link);
+      } else {
+        item.append(name);
+      }
+      if (source.kind === ".pdf" && source.location) {
+        const location = document.createElement("span");
+        location.className = "location";
+        location.textContent = " · стр. " + source.location;
+        item.append(location);
+      }
+      if (source.text) {
+        const details = document.createElement("details");
+        const summary = document.createElement("summary");
+        summary.textContent = "Показать фрагмент";
+        details.append(summary, paragraph("", source.text));
+        item.append(details);
+      }
+      return item;
+    }
+
+    function showSources(article, result, mode) {
+      const citations = new Set(result.citations || []);
+      const cited = mode === "ask" && citations.size > 0;
+      const sources = (result.sources || []).filter(source => !cited || citations.has(source.rank));
+      if (!sources.length) return;
+      const list = document.createElement("ol");
+      list.className = "sources";
+      list.append(...sources.map(makeSource));
+      article.append(paragraph("sources-heading", cited ? "Источники ответа" : "Найденные фрагменты"), list);
+    }
+
+    function scrollToLatest() {
+      historyPanel.scrollTop = historyPanel.scrollHeight;
+    }
+
+    input.addEventListener("keydown", event => {
+      if (event.key === "Enter" && !event.shiftKey && !event.isComposing) {
+        event.preventDefault();
+        if (!pending) form.requestSubmit(askButton);
+      }
+    });
+
+    form.addEventListener("submit", async event => {
+      event.preventDefault();
+      const question = input.value.trim();
+      if (!question || pending) return;
+      const mode = event.submitter?.value === "search" ? "search" : "ask";
+
+      pending = true;
+      for (const button of buttons) button.disabled = true;
+      addMessage("user", "Вы", question);
+      input.value = "";
+      statusText.textContent = mode === "ask" ? "Готовлю ответ…" : "Ищу документы…";
+      scrollToLatest();
+
+      try {
+        const response = await fetch("/" + mode, {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({ question, method: "hybrid", limit: 5 })
+        });
+        const result = await response.json();
+        if (!response.ok) throw new Error(result.error || "Запрос завершился ошибкой.");
+        const answer = mode === "ask" ? result.answer : (result.sources?.length ? "" : "Фрагменты не найдены.");
+        const message = addMessage("assistant", mode === "ask" ? "Ответ" : "Поиск", answer || "");
+        showSources(message, result, mode);
+      } catch (error) {
+        const message = error instanceof TypeError ? "Сервер недоступен. Проверьте запуск RAG." : error.message;
+        addMessage("assistant error", "Ошибка", message);
+        if (!input.value) input.value = question;
+      } finally {
+        pending = false;
+        for (const button of buttons) button.disabled = false;
+        statusText.textContent = "";
+        scrollToLatest();
+        input.focus();
+      }
+    });
+  </script>
+</body>
+</html>

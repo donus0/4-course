@@ -1,0 +1,5 @@
+/.rag/
+/.venv/
+__pycache__/
+*.pyc
+coursework/

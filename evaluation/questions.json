@@ -1,0 +1,102 @@
+[
+  {
+    "id": "q01",
+    "question": "Когда выпускнику школы без внутренних экзаменов нужно успеть подать заявление на бюджет бакалавриата в Москве в 2026 году и до какого часа?",
+    "evidence": [{"url": "https://rguk.ru/applicant/admission-rules/bakalavriat/dates/", "contains": ["без сдачи вступительных испытаний", "25 июля", "до 17:00"]}]
+  },
+  {
+    "id": "q02",
+    "question": "Какого числа в 2026 году нужно дать согласие на основном этапе зачисления на бюджет магистратуры?",
+    "evidence": [{"url": "https://rguk.ru/applicant/admission-rules/magistratura/dates/", "contains": ["на основном этапе зачисления", "24.08.2026"]}]
+  },
+  {
+    "id": "q03",
+    "question": "Когда закрывается приём документов в аспирантуру в 2026 году по московскому времени?",
+    "evidence": [{"url": "https://rguk.ru/applicant/admission-rules/aspirantura/dates/", "contains": ["прием документов", "12.08.2026 до 18:00"]}]
+  },
+  {
+    "id": "q04",
+    "question": "До какого числа принимают заявления в колледж в 2026 году по специальностям с творческими испытаниями?",
+    "evidence": [{"url": "https://rguk.ru/applicant/admission-rules/college/dates/", "contains": ["творческих способностей", "10 августа 2026"]}]
+  },
+  {
+    "id": "q05",
+    "question": "Когда в 2026 году в Тверском филиале опубликуют конкурсные списки на бюджет бакалавриата?",
+    "evidence": [{"url": "https://rguk.ru/applicant/admission-rules/filial-tver/dates/", "contains": ["публикация конкурсных списков", "27.07.2026"]}]
+  },
+  {
+    "id": "q06",
+    "question": "До какого дня в Новосибирском филиале принимают документы на бюджет бакалавриата с иными внутренними испытаниями в 2026 году?",
+    "evidence": [{"url": "https://rguk.ru/applicant/admission-rules/filial-novosibirsk/dates/", "contains": ["иных вступительных испытаний", "20.07.2026"]}]
+  },
+  {
+    "id": "q07",
+    "question": "Назовите набор ЕГЭ для поступления после школы на 01.03.02 «Прикладная математика и информатика» в РГУ.",
+    "evidence": [{"url": "https://rguk.ru/applicant/admission-rules/bakalavriat/exams/", "contains": ["01.03.02", "прикладная математика и информатика", "информатика или физика", "русский язык"]}]
+  },
+  {
+    "id": "q08",
+    "question": "Рисунок или живопись нужно сдавать на специальность 42.02.01 «Реклама» в колледже?",
+    "evidence": [{"url": "https://rguk.ru/applicant/admission-rules/college/exams/", "contains": ["42.02.01 | реклама | рисунок"]}]
+  },
+  {
+    "id": "q09",
+    "question": "Нужно ли приезжать в университет, чтобы написать вступительный тест в магистратуру?",
+    "evidence": [{"url": "https://rguk.ru/applicant/admission-rules/magistratura/exams/", "contains": ["форме тестирования", "дистанционный"]}]
+  },
+  {
+    "id": "q10",
+    "question": "Какой максимум можно набрать за личные достижения при приёме в магистратуру?",
+    "evidence": [{"url": "https://rguk.ru/applicant/admission-rules/magistratura/achievements/", "contains": ["суммарное количество баллов", "35 баллов"]}]
+  },
+  {
+    "id": "q11",
+    "question": "Сколько раз учитываются баллы за значок ГТО при поступлении на бакалавриат?",
+    "evidence": [{"url": "https://rguk.ru/applicant/admission-rules/bakalavriat/achievements/", "contains": ["знака гто осуществляется однократно"]}]
+  },
+  {
+    "id": "q12",
+    "question": "Каким способом слепому поступающему на бакалавриат могут предоставить текст задания на внутреннем экзамене?",
+    "evidence": [{"url": "https://rguk.ru/applicant/admission-rules/bakalavriat/special/", "contains": ["задания для выполнения", "шрифтом брайля"]}]
+  },
+  {
+    "id": "q13",
+    "question": "Как абитуриенту колледжа запросить специальные условия для экзамена в связи с ОВЗ?",
+    "evidence": [{"url": "https://rguk.ru/applicant/admission-rules/college/special/", "contains": ["дополнительно прикладывают", "заявление с указанием необходимых условий"]}]
+  },
+  {
+    "id": "q14",
+    "question": "В каком формате по опубликованной программе проводится вступительный экзамен по информатике?",
+    "evidence": [{"url": "https://rguk.ru/upload/medialibrary/176/k0qbqoektazrfqjkk00du0vogl894u35/%D0%98%D0%BD%D1%84%D0%BE%D1%80%D0%BC%D0%B0%D1%82%D0%B8%D0%BA%D0%B0.pdf", "location": "1", "contains": ["вступительный экзамен проводится в виде компьютерного тестирования"]}]
+  },
+  {
+    "id": "q15",
+    "question": "Какие номера заданий относятся к базовой части и сколько баллов стоит одно базовое задание на экзамене по информатике?",
+    "evidence": [{"url": "https://rguk.ru/upload/medialibrary/176/k0qbqoektazrfqjkk00du0vogl894u35/%D0%98%D0%BD%D1%84%D0%BE%D1%80%D0%BC%D0%B0%D1%82%D0%B8%D0%BA%D0%B0.pdf", "location": "2", "contains": ["базового уровня сложности", "оценивается 3 баллами"]}]
+  },
+  {
+    "id": "q16",
+    "question": "Будут ли на вступительном по математике темы НОД, НОК и деления с остатком?",
+    "evidence": [{"url": "https://rguk.ru/upload/medialibrary/678/03cisnai65pz3gqozk21zdha8qufyz83/%D0%9C%D0%B0%D1%82%D0%B5%D0%BC%D0%B0%D1%82%D0%B8%D0%BA%D0%B0.pdf", "location": "2", "contains": ["наибольший общий делитель", "деление с остатком"]}]
+  },
+  {
+    "id": "q17",
+    "question": "Кто руководит магистерской программой «Интеллектуальная обработка данных» по направлению 01.04.02?",
+    "evidence": [{"url": "https://rguk.ru/upload/medialibrary/0db/a92u1j8vh0tdjo1bnz99b5b1xzlucxzo/01.04.02%20%D0%98%D0%BD%D1%82%D0%B5%D0%BB%D0%BB%D0%B5%D0%BA%D1%82%D1%83%D0%B0%D0%BB%D1%8C%D0%BD%D0%B0%D1%8F%20%D0%BE%D0%B1%D1%80%D0%B0%D0%B1%D0%BE%D1%82%D0%BA%D0%B0%20%D0%B4%D0%B0%D0%BD%D0%BD%D1%8B%D1%85.doc", "contains": ["рыжкова елена александровна", "мокряков алексей викторович"]}]
+  },
+  {
+    "id": "q18",
+    "question": "Каков нормативный срок обучения в магистратуре Тверского филиала по очно-заочной форме?",
+    "evidence": [{"url": "https://rguk.ru/applicant/admission-rules/filial-tver/directions/", "contains": ["нормативный срок обучения", "очно-заочной и заочной формам обучения", "2,5 года"]}]
+  },
+  {
+    "id": "q19",
+    "question": "В какой форме аспиранты сдают вступительное испытание по иностранному языку?",
+    "evidence": [{"url": "https://rguk.ru/applicant/admission-rules/aspirantura/exams/", "contains": ["иностранный язык | письменный экзамен"]}]
+  },
+  {
+    "id": "q20",
+    "question": "До какого часа и числа в 2026 году нужно подать согласие на зачисление и оригинал документа об образовании в колледж на бюджет?",
+    "evidence": [{"url": "https://rguk.ru/applicant/admission-rules/college/dates/", "contains": ["прием оригиналов документов", "20 августа 2026 г. в 18.00"]}]
+  }
+]
